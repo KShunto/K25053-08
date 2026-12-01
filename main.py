@@ -30,8 +30,21 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # <input type="checkbox" id="is_settai" name="is_settai">
+    is_settai = request.form.get("is_settai") is not None
+
+    # CPUの手を決定（接待モード時はプレイヤーが勝つ手を出す）
+    if is_settai:
+        if not hand:
+            hand = "rock"
+        win_map = {
+            "rock": "scissor",
+            "scissor": "paper",
+            "paper": "rock",
+        }
+        cpu = win_map[hand]
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
     if hand == cpu:
@@ -65,4 +78,4 @@ def janken_play():
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
-    app.run(host="0.0.0.0", port=8888, debug=True)
+    app.run(host="0.0.0.0", port=8800, debug=True)
