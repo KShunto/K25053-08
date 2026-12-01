@@ -41,8 +41,8 @@
                 </figcaption>
             </figure>
         </section>
-        <h2>{{ result_message }}</h2>
-        <button type="button" onclick="window.history.back(); return false;">戻る</button>
+        <h2{% if is_win %} class="win" {% endif %}>{{ result_message }}</h2>
+            <button type="button" onclick="window.history.back(); return false;">戻る</button>
     </main>
 </body>
 
