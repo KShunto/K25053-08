@@ -15,6 +15,11 @@ def janken():
     # じゃんけんの入力画面のテンプレートを呼び出し
     return render_template('janken_form.html')
 
+@app.route('/uranai')
+def uranai():
+    # 占い画面のテンプレートを呼び出し
+    return render_template('uranai_form.html')
+
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
