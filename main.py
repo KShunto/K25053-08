@@ -1,6 +1,7 @@
-from flask import Flask, request, render_template
 from datetime import date
-import random # ランダムデータ作成のためのライブラリ
+import hashlib
+from flask import Flask, request, render_template
+import random  # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
@@ -133,11 +134,13 @@ def uranai_play():
                                day=raw_day)
 
     today = date.today()
-    total = (month + day) + (today.month + today.day)
+    seed_text = f"uranai:{today.isoformat()}:{month}:{day}"
+    digest = hashlib.sha256(seed_text.encode("utf-8")).digest()
+    idx = int.from_bytes(digest, "big") % 7
+
     fortunes = ["大吉", "中吉", "吉", "小吉", "末吉", "凶", "大凶"]
     fortune_classes = ["daikichi", "chukichi", "kichi", "shokichi", "suekichi", "kyo", "daikyo"]
 
-    idx = total % 7
     fortune = fortunes[idx]
     fortune_class = fortune_classes[idx]
     is_good = fortune in ["大吉", "中吉", "吉", "小吉", "末吉"]
