@@ -56,3 +56,62 @@ button {
     width: 100%;
     padding: 0.5rem;
 }
+
+/* 結果画面の背景画像 */
+body.result-page.good-bg {
+    background-image: url("/static/good_result.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.result-page.bad-bg {
+    background-image: url("/static/bad_result.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 運勢テキストの基本スタイル＆白縁取り */
+.fortune-result {
+    font-size: 4rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 1rem 0;
+    -webkit-text-stroke: 2px #ffffff;
+    text-shadow:
+        -2px -2px 0 #ffffff,
+        2px -2px 0 #ffffff,
+        -2px 2px 0 #ffffff,
+        2px 2px 0 #ffffff,
+        0px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* 7段階の文字色 */
+.fortune-result.daikichi {
+    color: red;
+}
+
+.fortune-result.chukichi {
+    color: orange;
+}
+
+.fortune-result.kichi {
+    color: gold;
+}
+
+.fortune-result.shokichi {
+    color: green;
+}
+
+.fortune-result.suekichi {
+    color: deepskyblue;
+}
+
+.fortune-result.kyo {
+    color: blue;
+}
+
+.fortune-result.daikyo {
+    color: purple;
+}

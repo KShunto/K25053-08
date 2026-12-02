@@ -87,6 +87,7 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+# 5. 占いゲームの結果表示画面
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
     raw_month = request.form.get("month", "").strip()
@@ -134,12 +135,19 @@ def uranai_play():
     today = date.today()
     total = (month + day) + (today.month + today.day)
     fortunes = ["大吉", "中吉", "吉", "小吉", "末吉", "凶", "大凶"]
-    fortune = fortunes[total % 7]
+    fortune_classes = ["daikichi", "chukichi", "kichi", "shokichi", "suekichi", "kyo", "daikyo"]
+
+    idx = total % 7
+    fortune = fortunes[idx]
+    fortune_class = fortune_classes[idx]
+    is_good = fortune in ["大吉", "中吉", "吉", "小吉", "末吉"]
 
     return render_template('uranai_play.html',
                            month=month,
                            day=day,
-                           fortune=fortune)
+                           fortune=fortune,
+                           fortune_class=fortune_class,
+                           is_good=is_good)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
