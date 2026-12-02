@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import date
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -88,7 +89,18 @@ def janken_play():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    return render_template('uranai_play.html')
+    month = int(request.form.get("month", 1))
+    day = int(request.form.get("day", 1))
+
+    today = date.today()
+    total = (month + day) + (today.month + today.day)
+    fortunes = ["大吉", "中吉", "吉", "小吉", "末吉", "凶", "大凶"]
+    fortune = fortunes[total % 7]
+
+    return render_template('uranai_play.html',
+                           month=month,
+                           day=day,
+                           fortune=fortune)
 
 
 if __name__ == '__main__':
