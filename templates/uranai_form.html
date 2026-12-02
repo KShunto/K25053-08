@@ -5,23 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>占いゲーム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 
 <body>
-    <h1>占いゲーム</h1>
-    <form action="/uranai/play" method="POST" novalidate>
-        <p>
-            <label for="birth_month">月: </label>
-            <input type="number" id="birth_month" name="month" value="{{ month if month is not none else '' }}">
-            <label for="birth_day">日: </label>
-            <input type="number" id="birth_day" name="day" value="{{ day if day is not none else '' }}">
-        </p>
-        <button type="submit">占う</button>
-    </form>
-    {% if error_message %}
-    <p>{{ error_message }}</p>
-    {% endif %}
-    <p><a href="/">スタート画面に戻る</a></p>
+    <main>
+        <h1>占いゲーム</h1>
+        <form action="/uranai/play" method="POST" novalidate>
+            <p class="date_input">
+                <label for="birth_month">月: </label>
+                <input type="number" id="birth_month" name="month" value="{{ month if month is not none else '' }}">
+                <label for="birth_day">日: </label>
+                <input type="number" id="birth_day" name="day" value="{{ day if day is not none else '' }}">
+            </p>
+            <button type="submit">占う</button>
+        </form>
+        {% if error_message %}
+        <p>{{ error_message }}</p>
+        {% endif %}
+        <p><a href="/">スタート画面に戻る</a></p>
+    </main>
 </body>
 
 </html>
