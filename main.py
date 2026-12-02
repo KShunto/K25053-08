@@ -89,8 +89,47 @@ def janken_play():
 
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    month = int(request.form.get("month", 1))
-    day = int(request.form.get("day", 1))
+    raw_month = request.form.get("month", "").strip()
+    raw_day = request.form.get("day", "").strip()
+
+    # どちらかが空欄の場合
+    if raw_month == "" or raw_day == "":
+        return render_template('uranai_form.html',
+                               error_message="空欄がないように入力してください。",
+                               month=raw_month,
+                               day=raw_day)
+
+    # 整数変換チェック
+    try:
+        month = int(raw_month)
+        day = int(raw_day)
+    except ValueError:
+        return render_template('uranai_form.html',
+                               error_message="存在する日にちを入力してください。",
+                               month=raw_month,
+                               day=raw_day)
+
+    # 存在する月・日かチェック
+    max_days_by_month = {
+        1: 31,
+        2: 28,
+        3: 31,
+        4: 30,
+        5: 31,
+        6: 30,
+        7: 31,
+        8: 31,
+        9: 30,
+        10: 31,
+        11: 30,
+        12: 31,
+    }
+
+    if month < 1 or month > 12 or day < 1 or day > max_days_by_month[month]:
+        return render_template('uranai_form.html',
+                               error_message="存在する日にちを入力してください。",
+                               month=raw_month,
+                               day=raw_day)
 
     today = date.today()
     total = (month + day) + (today.month + today.day)
@@ -101,7 +140,6 @@ def uranai_play():
                            month=month,
                            day=day,
                            fortune=fortune)
-
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
