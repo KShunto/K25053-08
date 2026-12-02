@@ -9,7 +9,15 @@
 
 <body>
     <h1>占いゲーム</h1>
-    <p>占いゲームの画面です。</p>
+    <form action="/uranai/play" method="POST">
+        <p>
+            <label for="birth_month">月: </label>
+            <input type="number" id="birth_month" name="month" min="1" max="12" required>
+            <label for="birth_day">日: </label>
+            <input type="number" id="birth_day" name="day" min="1" max="31" required>
+        </p>
+        <button type="submit">占う</button>
+    </form>
     <p><a href="/">スタート画面に戻る</a></p>
 </body>
 
