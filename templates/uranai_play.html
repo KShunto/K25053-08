@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 
-<body class="result-page {{ 'good-bg' if is_good else 'bad-bg' }}">
-    <main class="result-card">
+<body class="result-page {{ 'good-bg' if uranai_rank >= 3 else 'bad-bg' }}">
+    <main class="card result-card">
         <h1>占い結果</h1>
-        <p>{{ month }}月{{ day }}日生まれの今日の運勢は…</p>
-        <p class="fortune-result {{ fortune_class }}">{{ fortune }}</p>
-        <p><a href="/uranai">もう一度占う</a></p>
-        <p><a href="/">スタート画面に戻る</a></p>
+        <p class="meta-info">{{ name }} さん（生年月日: {{ birthday }}）</p>
+        <p class="rank-display rank-{{ uranai_rank }}">{{ uranai_rank }}</p>
+        <p class="result-message">{{ message }}</p>
+        <p class="nav-link"><a href="/uranai">もう一度占う</a></p>
+        <p class="nav-link"><a href="/">スタート画面に戻る</a></p>
     </main>
 </body>
 
