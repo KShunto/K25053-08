@@ -1,5 +1,4 @@
-from datetime import date
-import hashlib
+from datetime import datetime
 from flask import Flask, request, render_template
 import random  # ランダムデータ作成のためのライブラリ
 
@@ -17,11 +16,6 @@ def janken():
     # じゃんけんの入力画面のテンプレートを呼び出し
     return render_template('janken_form.html')
 
-@app.route('/uranai')
-def uranai():
-    # 占い画面のテンプレートを呼び出し
-    return render_template('uranai_form.html')
-
 
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
@@ -31,7 +25,7 @@ def janken_play():
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
-    
+
     # <input type="radio" id="hand_rock" value="rock" name="hand">
     # <input type="radio" id="hand_scissor" value="scissor" name="hand">
     # <input type="radio" id="hand_paper" value="paper" name="hand">
@@ -88,69 +82,66 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+
+# 4. 占いゲームの入力画面
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
 # 5. 占いゲームの結果表示画面
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    raw_month = request.form.get("month", "").strip()
-    raw_day = request.form.get("day", "").strip()
+    birthday_str = request.form.get("birthday", "").strip()
+    name = request.form.get("name", "").strip()
 
-    # どちらかが空欄の場合
-    if raw_month == "" or raw_day == "":
-        return render_template('uranai_form.html',
-                               error_message="空欄がないように入力してください。",
-                               month=raw_month,
-                               day=raw_day)
-
-    # 整数変換チェック
-    try:
-        month = int(raw_month)
-        day = int(raw_day)
-    except ValueError:
-        return render_template('uranai_form.html',
-                               error_message="存在する日にちを入力してください。",
-                               month=raw_month,
-                               day=raw_day)
-
-    # 存在する月・日かチェック
-    max_days_by_month = {
-        1: 31,
-        2: 28,
-        3: 31,
-        4: 30,
-        5: 31,
-        6: 30,
-        7: 31,
-        8: 31,
-        9: 30,
-        10: 31,
-        11: 30,
-        12: 31,
+    rank_messages = {
+        5: "楽しいことが起こります。きっと幸せに眠れます。",
+        4: "素敵なことが起こります。夕飯が美味しいでしょう。",
+        3: "普通のことが起こります。穏やかな日になるでしょう。",
+        2: "不快なことが起こります。前を向けば道が開くでしょう。",
+        1: "悲しいことが起こります。心当たりがあるのではないでしょうか。",
     }
 
-    if month < 1 or month > 12 or day < 1 or day > max_days_by_month[month]:
-        return render_template('uranai_form.html',
-                               error_message="存在する日にちを入力してください。",
-                               month=raw_month,
-                               day=raw_day)
+    # 入力不備チェック（生年月日未入力・日付形式不正・名前未入力）
+    if not birthday_str or not name:
+        uranai_rank = 1
+        message = "入力不備で占えませんでした"
+        return render_template('uranai_play.html',
+                               name=name if name else "未入力",
+                               birthday=birthday_str if birthday_str else "未入力",
+                               uranai_rank=uranai_rank,
+                               message=message,
+                               is_error=True)
 
-    today = date.today()
-    seed_text = f"uranai:{today.isoformat()}:{month}:{day}"
-    digest = hashlib.sha256(seed_text.encode("utf-8")).digest()
-    idx = int.from_bytes(digest, "big") % 7
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        uranai_rank = 1
+        message = "入力不備で占えませんでした"
+        return render_template('uranai_play.html',
+                               name=name,
+                               birthday=birthday_str,
+                               uranai_rank=uranai_rank,
+                               message=message,
+                               is_error=True)
 
-    fortunes = ["大吉", "中吉", "吉", "小吉", "末吉", "凶", "大凶"]
-    fortune_classes = ["daikichi", "chukichi", "kichi", "shokichi", "suekichi", "kyo", "daikyo"]
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
 
-    fortune = fortunes[idx]
-    fortune_class = fortune_classes[idx]
-    is_good = fortune in ["大吉", "中吉", "吉", "小吉", "末吉"]
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    results_table = [5, 1, 3, 2, 4]
+    uranai_rank = results_table[index]
+    message = rank_messages[uranai_rank]
 
     return render_template('uranai_play.html',
-                           month=month,
-                           day=day,
-                           fortune=fortune,
-                           fortune_class=fortune_class,
-                           is_good=is_good)
+                           name=name,
+                           birthday=birthday_str,
+                           uranai_rank=uranai_rank,
+                           message=message,
+                           is_error=False)
+
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
