@@ -24,7 +24,7 @@ body.result-page.good-bg {
 }
 
 body.result-page.bad-bg {
-    background-image: url("/static/bad_result.png");
+    background-image: url("/static/bad_result.jpg");
 }
 
 .card {
